@@ -1,0 +1,6 @@
+column,dtype,nulls,blank,unique,memory_MB
+flags,str,0,0,394,0.29
+instruction,str,0,0,24635,1.41
+category,str,0,0,11,0.38
+intent,str,0,0,27,0.6
+response,str,0,0,26870,16.46
