@@ -1,0 +1,10 @@
+metric,value
+exact_duplicate_rows,0
+duplicate_instruction_response_pairs,0
+duplicate_raw_instructions,2237
+duplicate_normalized_instructions,2598
+unique_normalized_instructions,24274
+duplicate_responses,2
+norm_instructions_with_multiple_intents,0
+norm_instructions_with_multiple_categories,0
+max_rows_per_norm_instruction,12
