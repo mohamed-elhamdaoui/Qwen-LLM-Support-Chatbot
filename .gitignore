@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Virtual environments
+.venv*/
+venv/
+
+# Python and Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Data and training outputs (root folders only)
+/data/
+/outputs/
+wandb/
+runs/
+
+# Model weights and checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+
+# Logs, OS and editor files
+*.log
+Thumbs.db
+.DS_Store
+.vscode/

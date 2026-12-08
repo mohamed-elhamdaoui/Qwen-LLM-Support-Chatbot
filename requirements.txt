@@ -1,0 +1,2 @@
+# Default: local environment (Windows, no GPU)
+-r requirements/local.txt

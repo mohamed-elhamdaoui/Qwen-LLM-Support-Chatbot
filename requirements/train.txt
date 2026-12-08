@@ -1,0 +1,11 @@
+# PyTorch comes from the Vast.ai template
+transformers
+datasets
+peft
+trl
+bitsandbytes
+accelerate
+evaluate
+rouge_score
+sacrebleu
+bert-score
