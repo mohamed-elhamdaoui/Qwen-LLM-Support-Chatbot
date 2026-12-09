@@ -1,0 +1,392 @@
+placeholder,instruction_count,response_count
+{{Order Number}},2907,5122
+{{Account Type}},1011,4429
+{{Account Category}},822,3078
+{{Online Order Interaction}},0,2699
+{{Customer Support Phone Number}},0,2635
+{{Website URL}},0,2534
+{{Customer Support Hours}},0,2325
+{{Invoice Number}},8,1513
+{{Online Company Portal Info}},0,1055
+{{Tracking Number}},0,896
+{{Date Range}},0,894
+{{Client Last Name}},0,712
+{{Salutation}},0,706
+{{Settings}},0,625
+{{Delivery City}},234,606
+{{Refund Amount}},624,563
+{{Delivery Country}},177,504
+{{Profile}},0,490
+{{Account Change}},0,472
+{{Upgrade Account}},0,448
+{{Login Page URL}},0,397
+{{Currency Symbol}},372,373
+{{Person Name}},887,362
+{{Store Location}},0,325
+{{Forgot Password}},0,219
+{{Order Status}},0,187
+{{Customer Support Email}},0,174
+{{Profile Type}},0,140
+{{Order Tracking}},0,79
+{{Forgot PIN}},0,75
+{{Client Name}},0,60
+{{Forgot Access Key}},0,54
+{{Account Recovery Page URL}},0,52
+{{Money Amount}},0,50
+{{Company Name}},0,45
+{{Account Recovery}},0,36
+{{Security}},0,34
+{{Profile Settings}},0,30
+{{Cancel Purchase}},0,28
+{{Forgot Key}},0,25
+{{Account Recovery Page}},0,24
+{{Reset PIN}},0,21
+{{Client First Name}},0,18
+{{Purchase History}},0,14
+{{Company Account}},0,13
+{{Live Chat Support}},0,13
+{{Toll-Free Number}},0,11
+{{order number}},0,10
+{{tracking number}},0,10
+{{PIN Code}},0,10
+{{Reset Password}},0,9
+{{Track Order}},0,9
+{{Feature 2}},0,8
+{{Feature 1}},0,8
+{{Client Full Name}},0,8
+{{Feedback Email Address}},0,8
+{{Feature 3}},0,8
+{{Company}},0,7
+{{PIN Recovery}},0,7
+{{PIN Settings}},0,7
+{{Reset Access Key}},0,6
+{{Reset Key}},0,6
+{{Password Reset Page}},0,6
+{{Customer Service Email}},0,5
+{{PIN Retrieval}},0,5
+{{Refund Processing Time}},0,5
+{{Privacy}},0,5
+{{PIN Management}},0,5
+{{Password Recovery Page URL}},0,5
+{{Password}},0,5
+{{Submit}},0,4
+{{Online Customer Support Channel}},0,4
+{{Forgot Profile Key}},0,4
+{{Forgot Pin Code}},0,4
+{{Forgot Account Key}},0,4
+{{Customer Service Hours}},0,4
+{{PIN}},0,4
+{{Profile Recovery Page URL}},0,4
+{{Contact Method}},0,4
+{{Account Security}},0,3
+{{PIN Code Retrieval}},0,3
+{{PIN Code Recovery}},0,3
+{{Switch User}},0,3
+{{Account Number}},0,3
+{{Expedited Shipping Time}},0,3
+{{Forgot User Key}},0,3
+{{User Account Recovery}},0,3
+{{Upgrade to {{Account Type}},0,3
+{{Customer Service Email Address}},0,3
+{{Standard Shipping Time}},0,3
+{{Profile Recovery}},0,3
+{{Purchase Details}},0,3
+{{Recover PIN}},0,3
+{{Retrieve PIN}},0,3
+{{Security & Privacy}},0,3
+{{Reset User Key}},0,3
+{{Rebate Tracking Number}},0,3
+{{PIN Reset}},0,3
+{{Date}},0,3
+{{Feedback Email}},0,3
+{{Delivery Time}},0,3
+{{User Account Settings}},0,3
+{{Customer Support Team}},0,3
+{{Basic}},0,2
+{{Change PIN}},0,2
+{{Cancellation Policy}},0,2
+{{Support Page URL}},0,2
+{{Change User}},0,2
+{{Switch to {{Account Type}},0,2
+{{Account Upgrade}},0,2
+{{Basic Account}},0,2
+{{Account}},0,2
+{{X-day/money back guarantee period}},0,2
+{{Restore Password}},0,2
+{{Standard Shipping Days}},0,2
+{{Standard Delivery Time}},0,2
+{{Shipping Cut-off Time}},0,2
+{{Retrieve Account Key}},0,2
+{{Complaint Email Address}},0,2
+{{Reference Number}},0,2
+{{Password Reset Page URL}},0,2
+{{Customer Assistance Phone Number}},0,2
+{{Customer Assistance Hours}},0,2
+{{Customer Assistance Email Address}},0,2
+{{Purchase Status}},0,2
+{{Profile Recovery Page}},0,2
+{{Product Feedback Email}},0,2
+{{Product Category}},0,2
+{{Recover Access Key}},0,2
+{{Rebate ID}},0,2
+{{Review Platform}},0,2
+{{Save}},0,2
+{{Refund Policy}},0,2
+{{Reimbursement ID}},0,2
+{{Estimated Delivery Time}},0,2
+{{ETA}},0,2
+{{Number of Days}},0,2
+{{Date of the Invoice}},0,2
+{{PIN Code Restoration}},0,2
+{{PIN Code Reset}},0,2
+{{PIN Code Management}},0,2
+{{Order/Transaction/Reimbursement}},0,2
+{{My Purchases}},0,2
+{{Expedited Delivery Time}},0,2
+{{Forgot User Access Key}},0,2
+{{Forgot User Account Key}},0,2
+{{Help Center URL}},0,2
+{{Live Chat}},0,2
+{{User Profile Settings}},0,2
+{{number of days}},0,2
+{{Access Key}},0,2
+{{Access Key Recovery}},0,2
+{{Access Key Reset Page URL}},0,1
+{{Access Key Retrieval}},0,1
+{{Account Access Key Reset}},0,1
+{{additional details}},0,1
+{{contact_method}},0,1
+{{customer_support_phone_number}},0,1
+{{mention the different contact options available}},0,1
+{{month}},0,1
+{{proceed to our website and click on the 'Contact Us' button / dial our customer support number / reach out to our live chat support}},0,1
+{{provide step-by-step instructions}},0,1
+{{the reason for your call}},0,1
+{{the specific topic you need assistance with}},0,1
+{{Account Type Switch}},0,1
+{{User Key Retrieval Page URL}},0,1
+{{User Key Retrieval}},0,1
+{{User Management}},0,1
+{{User Profile Page URL}},0,1
+{{User Profile}},0,1
+{{User Settings}},0,1
+{{Username}},0,1
+{{First Step}},0,1
+{{Forgot Account Access Key}},0,1
+{{Forgot PIN Code}},0,1
+{{Forgot PIN code}},0,1
+{{Forgot Pin}},0,1
+{{Forgot Profile Access Key}},0,1
+{{Forgot User Profile Key}},0,1
+{{Forgot Your Access Key}},0,1
+{{Fourth Step}},0,1
+{{Free Account Name}},0,1
+{{Free Customer Support Number}},0,1
+{{Full Name}},0,1
+{{Help Center}},0,1
+{{Invoice Name}},0,1
+{{Key Management}},0,1
+{{Key Recovery Page URL}},0,1
+{{Live Chat Feature}},0,1
+{{Login Page}},0,1
+{{Login URL}},0,1
+{{Login page URL}},0,1
+{{Login steps}},0,1
+{{Lost Key}},0,1
+{{Manage PIN}},0,1
+{{Manage Subscription}},0,1
+{{Max Delivery Time}},0,1
+{{Membership Type}},0,1
+{{Min Delivery Time}},0,1
+{{Month}},0,1
+{{My Account}},0,1
+{{Navigation steps}},0,1
+{{Non-receipt of Goods Refund Time}},0,1
+{{Event Cancellation Refund Time}},0,1
+{{Expedited Shipping Days}},0,1
+{{Explanation of Feature 1}},0,1
+{{Explanation of Feature 2}},0,1
+{{Explanation of Feature 3}},0,1
+{{Express Delivery Time}},0,1
+{{Express Shipping Days}},0,1
+{{Express Shipping Time}},0,1
+{{Fifth Step}},0,1
+{{Online Marketplace}},0,1
+{{Online Store}},0,1
+{{Opening Time}},0,1
+{{Order Tracker}},0,1
+{{Order Tracking Method}},0,1
+{{Order/Claim Number}},0,1
+{{Order/Claim/Compensation}},0,1
+{{Order/Invoice Number}},0,1
+{{Order/Refund/Case Number}},0,1
+{{Delivery Date}},0,1
+{{Destination}},0,1
+{{Downgrade}},0,1
+{{Duplicate Charges Refund Time}},0,1
+{{E-commerce Platform 1}},0,1
+{{E-commerce Platform 2}},0,1
+{{E-commerce Platform Names}},0,1
+{{Edit PIN}},0,1
+{{Email Address}},0,1
+{{Order/Refund/Transaction}},0,1
+{{Order/Transaction ID}},0,1
+{{Order/Transaction/Reference Number}},0,1
+{{PIN Recovery Page URL}},0,1
+{{PIN Reset Page URL}},0,1
+{{PIN Retrieval Page URL}},0,1
+{{Customer Support End Time}},0,1
+{{Customer Support Hotline}},0,1
+{{Customer Support Live Chat URL}},0,1
+{{Customer Support Opening Time}},0,1
+{{Customer Support Start Time}},0,1
+{{Customer Support Team Name}},0,1
+{{Customer Support Ticket Number}},0,1
+{{Customer Support Toll-Free Number}},0,1
+{{Customer Support Website}},0,1
+{{Cut Off Time}},0,1
+{{Dashboard}},0,1
+{{Date of the Bill}},0,1
+{{PIN code}},0,1
+{{Password Management}},0,1
+{{Password Recovery Page}},0,1
+{{Password Recovery}},0,1
+{{Password Reset}},0,1
+{{Password and Security}},0,1
+{{Payment Issue Email}},0,1
+{{Payment Issue Phone Number}},0,1
+{{Create a Secondary Address}},0,1
+{{Customer Assistance Email}},0,1
+{{Customer Claims Email Address}},0,1
+{{Customer ID}},0,1
+{{Customer Service Toll-Free Number}},0,1
+{{Customer Support Closing Time}},0,1
+{{Customer Support Contact Number}},0,1
+{{Customer Support Days}},0,1
+{{Pin Code Settings}},0,1
+{{Platform Login URL}},0,1
+{{Platform URL}},0,1
+{{Product Reviews Email}},0,1
+{{Product/Service Defect Refund Time}},0,1
+{{Product/Service Name}},0,1
+{{Profile PIN Recovery}},0,1
+{{Profile Security}},0,1
+{{Purpose of the Features}},0,1
+{{Rebate Identifier}},0,1
+{{Rebate Number}},0,1
+{{Recover Key}},0,1
+{{Refund Helpline Number}},0,1
+{{Refund Hotline Number}},0,1
+{{Compensation ID}},0,1
+{{Compensation Identifier}},0,1
+{{Compensation Type}},0,1
+{{Complaint Hotline Number}},0,1
+{{Completion steps}},0,1
+{{Confirm Cancellation}},0,1
+{{Confirm}},0,1
+{{Consumer Complaint Email Address}},0,1
+{{Contact Channel}},0,1
+{{Contact Page URL}},0,1
+{{Contact Us}},0,1
+{{Country List}},0,1
+{{Country}},0,1
+{{Create Account}},0,1
+{{Registration Support Phone Number}},0,1
+{{Regular Profile}},0,1
+{{Reimbursement Request Number}},0,1
+{{Remove}},0,1
+{{Reset Account Key}},0,1
+{{Reset Pin Code}},0,1
+{{Reset}},0,1
+{{Restitution ID}},0,1
+{{Claims Contact Number}},0,1
+{{Claims Department}},0,1
+{{Claims Website URL}},0,1
+{{Closing Time}},0,1
+{{Company Phone Number}},0,1
+{{Company Representative Name}},0,1
+{{Company Support Channels}},0,1
+{{Company Support Page URL}},0,1
+{{CompanyName}},0,1
+{{Restore Access Key}},0,1
+{{Restore PIN Code}},0,1
+{{Restore User Access Key}},0,1
+{{Restore User Key}},0,1
+{{Retail Stores}},0,1
+{{Retrieve Account PIN}},0,1
+{{Retrieve Key}},0,1
+{{Retrieve PIN Code}},0,1
+{{Retrieve Profile Key}},0,1
+{{Retrieve User Account Key}},0,1
+{{Retrieve User Key}},0,1
+{{Return Policy}},0,1
+{{Review Platform 1}},0,1
+{{Review Platform 2}},0,1
+{{Same-Day Order Time}},0,1
+{{Second Step}},0,1
+{{Security Settings}},0,1
+{{Security and Privacy}},0,1
+{{Shipment Tracking Number}},0,1
+{{Shipping Addresses}},0,1
+{{Shipping Address}},0,1
+{{Shipping Method}},0,1
+{{Shipping Status}},0,1
+{{Sign Up}},0,1
+{{Social Media Handles}},0,1
+{{Social Media Platform}},0,1
+{{Stolen User Key}},0,1
+{{Store Address}},0,1
+{{Store Pickup Time}},0,1
+{{Support Channel 1}},0,1
+{{Support Channel 2}},0,1
+{{Support Channel}},0,1
+{{Support Hours}},0,1
+{{Cancellation Refund Time}},0,1
+{{Carrier Name}},0,1
+{{Case Number}},0,1
+{{Change Access Key}},0,1
+{{Change Account}},0,1
+{{Change Key}},0,1
+{{Change Password}},0,1
+{{Change Profile}},0,1
+{{Choose Account Type}},0,1
+{{Choose the {{Account Type}},0,1
+{{City 1}},0,1
+{{City 2}},0,1
+{{City 3}},0,1
+{{Support Phone Number}},0,1
+{{Switch Plan}},0,1
+{{Switch to {{Account Category}},0,1
+{{Switching option}},0,1
+{{Third Step}},0,1
+{{Timeframe}},0,1
+{{Track Reimbursement}},0,1
+{{Tracking Information}},0,1
+{{Tracking Page}},0,1
+{{Unauthorized Charges Refund Time}},0,1
+{{year}},0,1
+{{your issue}},0,1
+{{{{Account Category}},0,1
+{{Add a New Address}},0,1
+{{Billing Category}},0,1
+{{Billing History}},0,1
+{{Billing}},0,1
+{{Business Hours}},0,1
+{{Business Name Anonymized}},0,1
+{{Update Account}},0,1
+{{Update Profile}},0,1
+{{Upgrade Account Type}},0,1
+{{Upgrade or Downgrade Account}},0,1
+{{Account Closure Timeframe}},0,1
+{{Account Details}},0,1
+{{Account ID}},0,1
+{{Account Key Recovery}},0,1
+{{Account Management}},0,1
+{{Account Name}},0,1
+{{Account Page}},0,1
+{{Account Plan}},0,1
+{{{{Account Type}},0,1
+{{Working Hours}},0,1
+{{Account Closure Process}},0,1
+{{Year}},0,1
+{{Zip Code}},0,1

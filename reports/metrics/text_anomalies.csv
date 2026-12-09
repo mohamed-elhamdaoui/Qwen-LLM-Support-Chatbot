@@ -1,0 +1,5 @@
+anomaly,instruction,response
+leading_or_trailing_ws,0,0
+multiple_spaces,551,13
+newlines_or_tabs,0,7104
+unmatched_braces,0,11
