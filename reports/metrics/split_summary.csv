@@ -1,0 +1,4 @@
+split,rows,percent,unique_norm_instructions,unique_intents,mean_tokens,max_tokens,pct_over_512
+train,21482,79.94,19419,27,160.6,515,0.0
+val,2702,10.06,2427,27,159.4,469,0.0
+test,2688,10.0,2428,27,159.5,501,0.0
