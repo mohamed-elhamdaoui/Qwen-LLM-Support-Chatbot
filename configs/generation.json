@@ -1,0 +1,9 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "system_prompt": "You are a helpful e-commerce customer support assistant.",
+  "max_length": 512,
+  "max_new_tokens": 384,
+  "do_sample": false,
+  "seed": 42,
+  "smoke_test_samples": 10
+}
