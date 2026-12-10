@@ -1,2 +1,5 @@
 # Separate environment on the GPU machine
 vllm
+openai
+pandas
+pyarrow
