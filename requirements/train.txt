@@ -5,6 +5,8 @@ peft
 trl
 bitsandbytes
 accelerate
+scikit-learn
+pandas
 evaluate
 rouge_score
 sacrebleu
