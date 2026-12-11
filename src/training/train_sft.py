@@ -95,11 +95,17 @@ def main() -> None:
     parser.add_argument("--max-steps", type=int, default=-1, help="Run a short timed test if > 0.")
     parser.add_argument("--resume", action="store_true", help="Resume from latest checkpoint if available.")
     parser.add_argument("--no-grad-ckpt", action="store_true", help="Disable gradient checkpointing for faster training on 24GB+ GPUs.")
+    parser.add_argument("--batch-size", type=int, default=None, help="Override per_device_train_batch_size.")
+    parser.add_argument("--grad-accum", type=int, default=None, help="Override gradient_accumulation_steps.")
     args = parser.parse_args()
 
     cfg = load_config()
     if args.epochs is not None:
         cfg["sft"]["num_train_epochs"] = args.epochs
+    if args.batch_size is not None:
+        cfg["sft"]["per_device_train_batch_size"] = args.batch_size
+    if args.grad_accum is not None:
+        cfg["sft"]["gradient_accumulation_steps"] = args.grad_accum
 
     use_cuda = torch.cuda.is_available()
     bf16 = use_cuda and torch.cuda.is_bf16_supported()
