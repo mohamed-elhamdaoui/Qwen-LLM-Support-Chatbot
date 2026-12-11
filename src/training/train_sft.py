@@ -43,7 +43,9 @@ def count_parameters(model: torch.nn.Module) -> tuple[int, int]:
     return trainable, total
 
 
-def build_sft_config(cfg: dict, ckpt_dir: Path, bf16: bool, fp16: bool, max_steps: int) -> SFTConfig:
+def build_sft_config(
+    cfg: dict, ckpt_dir: Path, bf16: bool, fp16: bool, max_steps: int, grad_ckpt: bool
+) -> SFTConfig:
     sft = cfg["sft"]
     sig_params = inspect.signature(SFTConfig.__init__).parameters
 
@@ -54,6 +56,7 @@ def build_sft_config(cfg: dict, ckpt_dir: Path, bf16: bool, fp16: bool, max_step
         "per_device_train_batch_size": sft["per_device_train_batch_size"],
         "per_device_eval_batch_size": sft["per_device_eval_batch_size"],
         "gradient_accumulation_steps": sft["gradient_accumulation_steps"],
+        "gradient_checkpointing": grad_ckpt,
         "learning_rate": sft["learning_rate"],
         "lr_scheduler_type": sft["lr_scheduler_type"],
         "weight_decay": sft["weight_decay"],
@@ -91,6 +94,7 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=None, help="Override num_train_epochs from config.")
     parser.add_argument("--max-steps", type=int, default=-1, help="Run a short timed test if > 0.")
     parser.add_argument("--resume", action="store_true", help="Resume from latest checkpoint if available.")
+    parser.add_argument("--no-grad-ckpt", action="store_true", help="Disable gradient checkpointing for faster training on 24GB+ GPUs.")
     args = parser.parse_args()
 
     cfg = load_config()
@@ -134,8 +138,9 @@ def main() -> None:
     model = AutoModelForCausalLM.from_pretrained(cfg["model_id"], **model_kwargs)
     model.config.use_cache = False
 
+    grad_ckpt = not args.no_grad_ckpt
     if args.mode == "qlora":
-        model = prepare_model_for_kbit_training(model)
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=grad_ckpt)
 
     lora_cfg = cfg["lora"]
     peft_config = LoraConfig(
@@ -154,7 +159,9 @@ def main() -> None:
     adapter_dir.mkdir(parents=True, exist_ok=True)
     METRICS_DIR.mkdir(parents=True, exist_ok=True)
 
-    sft_args = build_sft_config(cfg, ckpt_dir, bf16=bf16, fp16=fp16, max_steps=args.max_steps)
+    sft_args = build_sft_config(
+        cfg, ckpt_dir, bf16=bf16, fp16=fp16, max_steps=args.max_steps, grad_ckpt=grad_ckpt
+    )
 
     trainer_sig = inspect.signature(SFTTrainer.__init__).parameters
     tok_key = "processing_class" if "processing_class" in trainer_sig else "tokenizer"
