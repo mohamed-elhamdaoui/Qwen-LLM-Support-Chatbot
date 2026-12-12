@@ -1,0 +1,21 @@
+{
+  "mode": "qlora",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "compute_dtype": "torch.bfloat16",
+  "trainable_params": 18464768,
+  "total_params": 907081216,
+  "trainable_pct": 2.036,
+  "train_time_sec": 44.3,
+  "peak_vram_mb": 11955.3,
+  "train_loss": 1.4166,
+  "best_eval_loss": null,
+  "resumed_from": null,
+  "versions": {
+    "torch": "2.14.1+cu132",
+    "transformers": "5.27.0",
+    "peft": "0.22.0",
+    "trl": "1.20.0",
+    "bitsandbytes": "0.50.2"
+  }
+}

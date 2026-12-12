@@ -1,0 +1,2 @@
+train_runtime,train_samples_per_second,train_steps_per_second,total_flos,train_loss,entropy,mean_token_accuracy,num_tokens,epoch,step
+43.9716,14.555,0.455,1143878189432832.0,1.4165683746337892,1.3128390893340112,0.663379630073905,100713.0,0.02978961087320797,20
