@@ -169,6 +169,7 @@ def main() -> None:
             torch.cuda.reset_peak_memory_stats()
 
         model = load_variant_model(variant, gen_cfg, train_cfg, compute_dtype)
+        model_footprint_mb = round(model.get_memory_footprint() / (1024 ** 2), 1)
         preds, elapsed = generate_batched(model, tokenizer, instructions, gen_cfg, args.batch_size)
         peak_vram_mb = torch.cuda.max_memory_allocated() / (1024 ** 2) if use_cuda else 0.0
 
@@ -189,6 +190,7 @@ def main() -> None:
             **scores,
             "eval_time_sec": round(elapsed, 1),
             "ms_per_sample": round(elapsed / len(preds) * 1000, 1),
+            "model_footprint_mb": model_footprint_mb,
             "eval_peak_vram_mb": round(peak_vram_mb, 1),
             "train_time_sec": train_meta.get("train_time_sec"),
             "train_peak_vram_mb": train_meta.get("peak_vram_mb"),
