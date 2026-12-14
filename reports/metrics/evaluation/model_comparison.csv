@@ -1,0 +1,4 @@
+model,test_samples,bleu,rouge1,rouge2,rougeL,bertscore_f1,eval_time_sec,ms_per_sample,model_footprint_mb,eval_peak_vram_mb,train_time_sec,train_peak_vram_mb,best_eval_loss
+base,2688,6.59,35.77,9.87,19.92,86.37,448.9,167.0,2944.4,3868.0,,,
+lora,2688,31.21,57.57,30.65,41.6,91.87,597.7,222.4,3014.8,4949.9,10913.3,8070.4,0.5548
+qlora,2688,31.54,57.41,30.83,41.74,91.92,831.9,309.5,1140.6,3105.3,15008.5,8660.6,0.5571

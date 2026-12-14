@@ -1,0 +1,16 @@
+{
+  "model": "lora",
+  "test_samples": 2688,
+  "bleu": 31.21,
+  "rouge1": 57.57,
+  "rouge2": 30.65,
+  "rougeL": 41.6,
+  "bertscore_f1": 91.87,
+  "eval_time_sec": 597.7,
+  "ms_per_sample": 222.4,
+  "model_footprint_mb": 3014.8,
+  "eval_peak_vram_mb": 4949.9,
+  "train_time_sec": 10913.3,
+  "train_peak_vram_mb": 8070.4,
+  "best_eval_loss": 0.5548
+}

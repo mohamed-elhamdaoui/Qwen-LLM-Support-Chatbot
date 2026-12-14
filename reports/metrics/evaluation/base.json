@@ -1,0 +1,16 @@
+{
+  "model": "base",
+  "test_samples": 2688,
+  "bleu": 6.59,
+  "rouge1": 35.77,
+  "rouge2": 9.87,
+  "rougeL": 19.92,
+  "bertscore_f1": 86.37,
+  "eval_time_sec": 448.9,
+  "ms_per_sample": 167.0,
+  "model_footprint_mb": 2944.4,
+  "eval_peak_vram_mb": 3868.0,
+  "train_time_sec": null,
+  "train_peak_vram_mb": null,
+  "best_eval_loss": null
+}

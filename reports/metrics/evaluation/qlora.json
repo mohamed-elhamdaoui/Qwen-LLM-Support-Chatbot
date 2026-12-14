@@ -1,0 +1,16 @@
+{
+  "model": "qlora",
+  "test_samples": 2688,
+  "bleu": 31.54,
+  "rouge1": 57.41,
+  "rouge2": 30.83,
+  "rougeL": 41.74,
+  "bertscore_f1": 91.92,
+  "eval_time_sec": 831.9,
+  "ms_per_sample": 309.5,
+  "model_footprint_mb": 1140.6,
+  "eval_peak_vram_mb": 3105.3,
+  "train_time_sec": 15008.5,
+  "train_peak_vram_mb": 8660.6,
+  "best_eval_loss": 0.5571
+}
