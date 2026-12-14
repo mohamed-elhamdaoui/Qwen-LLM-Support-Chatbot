@@ -1,13 +1,15 @@
-# PyTorch comes from the Vast.ai template
-transformers
-datasets
-peft
-trl
-bitsandbytes
-accelerate
-scikit-learn
-pandas
-evaluate
-rouge_score
-sacrebleu
-bert-score
+# PyTorch comes from the Vast.ai template (tested with torch 2.14.1+cu132)
+transformers==5.27.0
+datasets==5.2.0
+peft==0.22.0
+trl==1.20.0
+bitsandbytes==0.50.2
+accelerate==1.16.0
+scikit-learn==1.10.0
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1
+evaluate==0.4.6
+rouge_score==0.1.2
+sacrebleu==2.6.0
+bert-score==0.3.13
