@@ -103,6 +103,7 @@ def generate_batched(
         gen_tokens = outputs[:, prompt_len:]
         decoded = tokenizer.batch_decode(gen_tokens, skip_special_tokens=True)
         preds.extend(text.strip() for text in decoded)
+        print(f"  {len(preds)}/{len(prompts)}", flush=True)
 
     elapsed = time.perf_counter() - t0
     return preds, elapsed
@@ -147,6 +148,13 @@ def main() -> None:
             ignore_index=True,
         )
 
+    # Trial runs write to separate folders so they never mix with the full results
+    suffix = "_smoke" if args.max_samples else ""
+    eval_dir = OUTPUTS_DIR / f"eval{suffix}"
+    metrics_dir = METRICS_DIR / f"evaluation{suffix}"
+    eval_dir.mkdir(parents=True, exist_ok=True)
+    metrics_dir.mkdir(parents=True, exist_ok=True)
+
     tokenizer = AutoTokenizer.from_pretrained(gen_cfg["model_id"])
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -160,16 +168,16 @@ def main() -> None:
     use_cuda = torch.cuda.is_available()
     instructions = test_df["instruction"].tolist()
     references = test_df["response"].tolist()
-
-    preds_df = test_df[["category", "intent", "instruction", "response"]].copy()
-    comparison_rows = []
+    meta_df = test_df[["category", "intent", "instruction", "response"]].reset_index(drop=True)
 
     for variant in args.models:
+        print(f"== {variant}: loading", flush=True)
         if use_cuda:
             torch.cuda.reset_peak_memory_stats()
 
         model = load_variant_model(variant, gen_cfg, train_cfg, compute_dtype)
-        model_footprint_mb = round(model.get_memory_footprint() / (1024 ** 2), 1)
+        print(model.generation_config)
+        footprint_mb = round(model.get_memory_footprint() / (1024 ** 2), 1)
         preds, elapsed = generate_batched(model, tokenizer, instructions, gen_cfg, args.batch_size)
         peak_vram_mb = torch.cuda.max_memory_allocated() / (1024 ** 2) if use_cuda else 0.0
 
@@ -178,48 +186,53 @@ def main() -> None:
         if use_cuda:
             torch.cuda.empty_cache()
 
-        preds_df[f"{variant}_prediction"] = preds
+        # Save predictions before computing metrics
+        preds_df = meta_df.copy()
+        preds_df["prediction"] = preds
+        preds_df.to_csv(eval_dir / f"preds_{variant}.csv", index=False)
+
         scores = compute_metrics(preds, references, sacrebleu, rouge, bertscore)
 
-        train_summary_path = METRICS_DIR / f"{variant}_run_summary.json"
-        train_meta = load_json(train_summary_path) if train_summary_path.exists() else {}
+        summary_path = METRICS_DIR / f"{variant}_run_summary.json"
+        train_meta = load_json(summary_path) if summary_path.exists() else {}
 
-        comparison_rows.append({
+        row = {
             "model": variant,
             "test_samples": len(preds),
             **scores,
             "eval_time_sec": round(elapsed, 1),
             "ms_per_sample": round(elapsed / len(preds) * 1000, 1),
-            "model_footprint_mb": model_footprint_mb,
+            "model_footprint_mb": footprint_mb,
             "eval_peak_vram_mb": round(peak_vram_mb, 1),
             "train_time_sec": train_meta.get("train_time_sec"),
             "train_peak_vram_mb": train_meta.get("peak_vram_mb"),
             "best_eval_loss": train_meta.get("best_eval_loss"),
-        })
+        }
+        (metrics_dir / f"{variant}.json").write_text(json.dumps(row, indent=2), encoding="utf-8")
+        print(row, flush=True)
 
-    eval_out_dir = OUTPUTS_DIR / "eval"
-    eval_out_dir.mkdir(parents=True, exist_ok=True)
-    METRICS_DIR.mkdir(parents=True, exist_ok=True)
+    # Build the final files from every variant finished so far
+    done = [v for v in ["base", "lora", "qlora"] if (metrics_dir / f"{v}.json").exists()]
+    comp_df = pd.DataFrame([load_json(metrics_dir / f"{v}.json") for v in done])
+    comp_df.to_csv(metrics_dir / "model_comparison.csv", index=False)
 
-    preds_df.to_parquet(eval_out_dir / "test_predictions.parquet", index=False)
+    # Human evaluation: same examples for each model (one per intent + 13 extra), one row per answer
+    sheets = []
+    for v in done:
+        df = pd.read_csv(eval_dir / f"preds_{v}.csv", keep_default_na=False)
+        per_intent_rows = df.groupby("intent").sample(n=1, random_state=seed)
+        rest = df.drop(per_intent_rows.index)
+        sample = pd.concat([per_intent_rows, rest.sample(n=min(13, len(rest)), random_state=seed)])
+        sample.insert(0, "model", v)
+        sheets.append(sample)
 
-    comp_df = pd.DataFrame(comparison_rows)
-    comp_df.to_csv(METRICS_DIR / "model_comparison.csv", index=False)
-
-    # Export 1 stratified sample per intent (27 rows) for human scoring and hallucination inspection
-    human_sheet = (
-        preds_df.groupby("intent", group_keys=False)
-        .sample(n=1, random_state=seed)
-        .reset_index(drop=True)
-    )
+    human_sheet = pd.concat(sheets).rename_axis("example_id").reset_index().sort_values(["example_id", "model"])
     for col in ["relevance_1_5", "accuracy_1_5", "coherence_1_5", "quality_1_5", "hallucination_flag", "notes"]:
         human_sheet[col] = ""
-    human_sheet.to_csv(METRICS_DIR / "human_eval_sheet.csv", index=False)
+    human_sheet.to_csv(metrics_dir / "human_eval_sheet.csv", index=False)
 
     print(comp_df.to_string(index=False))
-    print(f"\nSaved comparison to {METRICS_DIR / 'model_comparison.csv'}")
-    print(f"Saved human eval sheet ({len(human_sheet)} rows) to {METRICS_DIR / 'human_eval_sheet.csv'}")
-    print(f"Saved all predictions to {eval_out_dir / 'test_predictions.parquet'}")
+    print(f"\nPredictions: {eval_dir}\nMetrics and human sheet: {metrics_dir}")
 
 
 if __name__ == "__main__":
