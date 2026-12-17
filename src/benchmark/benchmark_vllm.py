@@ -151,6 +151,7 @@ def benchmark_vllm(
             temperature=0.0 if not gen_cfg["do_sample"] else 0.7,
             stream=True,
             stream_options={"include_usage": True},
+            extra_body={"repetition_penalty": 1.1},
         )
         for chunk in stream:
             if chunk.choices and chunk.choices[0].delta.content:
