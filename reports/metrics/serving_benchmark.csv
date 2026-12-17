@@ -1,0 +1,5 @@
+backend,concurrency,requests,mean_ttft_ms,p95_ttft_ms,mean_latency_s,throughput_tok_s,vram_mb
+transformers (lora),1,100,70.7,78.9,7.775,16.9,3060.8
+vllm (support-bot),1,100,21.7,24.8,0.568,239.9,25784.0
+vllm (support-bot),8,100,33.6,54.9,0.59,1752.8,25784.0
+vllm (support-bot),32,100,303.6,625.3,1.041,3415.1,25834.0

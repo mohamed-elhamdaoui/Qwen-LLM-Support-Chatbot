@@ -1,5 +1,3 @@
-# Separate environment on the GPU machine
-vllm
-openai
-pandas
-pyarrow
+# Separate environment on the GPU machine (the benchmark script runs from the training environment)
+vllm==0.35.0
+openai==3.72.0
