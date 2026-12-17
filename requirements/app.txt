@@ -1,2 +1,2 @@
-streamlit
-openai
+streamlit==1.68.0
+openai==3.68.0
